@@ -1,1 +1,53 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Control Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
+main{max-width:760px;margin:50px auto;padding:24px}
+header{font-size:28px;font-weight:bold;color:#7ce6a0}
+.card{background:#1b2638;border:1px solid #34445c;border-radius:16px;padding:22px;margin-top:20px}
+p{color:#bdc9d9;line-height:1.6}
+button{background:#57d68d;color:#102018;border:0;border-radius:9px;padding:13px 18px;font-size:16px;font-weight:bold;cursor:pointer}
+input{padding:13px;border-radius:8px;border:1px solid #52647e;background:#101522;color:white;width:100%;margin:12px 0}
+.status{color:#7ce6a0}
+</style>
+</head>
+<body>
+<main>
+<header>Phone Control Pro</header>
+<p>Панель совместного просмотра экрана</p>
+<div class="card">
+<h2>Подключение телефона</h2>
+<p>Создай приглашение и отправь его владельцу телефона. Просмотр начнётся только после его согласия.</p>
+<button onclick="createCode()">Создать приглашение</button>
+<input id="code" readonly placeholder="Здесь появится код приглашения">
+<button onclick="copyCode()">Скопировать код</button>
+<p id="status" class="status">Ожидание создания приглашения</p>
+</div>
+<div class="card">
+<h2>Безопасность</h2>
+<p>Владелец телефона сам подтверждает трансляцию экрана и может остановить её в любой момент.</p>
+</div>
+</main>
+<script>
+function createCode(){
+ const code=Math.random().toString(36).slice(2,8).toUpperCase();
+ document.getElementById('code').value=code;
+ document.getElementById('status').textContent='Демонстрационный код создан. Реальная трансляция пока не подключена.';
+}
+function copyCode(){
+ const field=document.getElementById('code');
+ if(!field.value){alert('Сначала создай приглашение');return;}
+ field.select();
+ document.execCommand('copy');
+ alert('Код скопирован');
+}
+</script>
+</body>
+</html>
+
